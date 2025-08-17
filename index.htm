@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Dashboard - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Login ekranı -->
+    <div class="container active" id="login">
+        <div class="box">
+            <h2>🔐 Giriş Yap</h2>
+            <input type="text" id="loginUser" placeholder="Kullanıcı Adı">
+            <input type="password" id="loginPass" placeholder="Şifre">
+            <button class="btn" onclick="login()">Giriş</button>
+            <p id="loginError" style="color:red; display:none;">❌ Hatalı giriş!</p>
+            <span class="link" onclick="showRegister()">Hesabın yok mu? Kayıt ol</span>
+        </div>
+    </div>
+
+    <!-- Register ekranı -->
+    <div class="container" id="register">
+        <div class="box">
+            <h2>📝 Kayıt Ol</h2>
+            <input type="text" id="regUser" placeholder="Kullanıcı Adı">
+            <input type="password" id="regPass" placeholder="Şifre">
+            <button class="btn" onclick="register()">Kayıt Ol</button>
+            <p id="regSuccess" style="color:green; display:none;">✅ Kayıt başarılı! Giriş yapabilirsin.</p>
+            <span class="link" onclick="showLogin()">Zaten hesabın var mı? Giriş yap</span>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <h1>📊 Interactive Dashboard</h1>
+        <div class="charts">
+            <div class="card"><canvas id="salesChart" height="200"></canvas></div>
+            <div class="card"><canvas id="usersChart" height="200"></canvas></div>
+        </div>
+
+        <h2 style="color:white; margin-top:40px;">📋 Kullanıcı Tablosu</h2>
+        <input type="text" id="search" placeholder="Ara..." onkeyup="searchTable()">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>İsim</th>
+                    <th>Rol</th>
+                </tr>
+            </thead>
+            <tbody id="userTable">
+                <tr>
+                    <td>1</td>
+                    <td>Aslı</td>
+                    <td>Admin</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Mehmet</td>
+                    <td>User</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Ayşe</td>
+                    <td>Editor</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Fatma</td>
+                    <td>User</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
